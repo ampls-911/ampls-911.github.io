@@ -114,7 +114,12 @@ Each message goes through the same steps: extract the domains, count the credent
 ![Blue Team dashboard, filtered to one client](https://github.com/user-attachments/assets/178993d8-994d-4c94-8aa6-a1f466893fd0)
 _Clicking a client filters the whole dashboard to that client; opening a CVE shows how its risk score is built._
  
-**Blue Team:** alert counts by rule and by client, the latest alerts, every client CVE ranked by risk, leak mentions, and the health of each source. **Red Team:** the highest-risk CVEs, the CVEs with the most public exploit code, new exploit repositories, new offensive tools.
+**Blue Team:** alert counts by rule and by client, the latest alerts, every client CVE ranked by risk, leak mentions, and the health of each source. 
+
+![Red Team dashboard](https://github.com/user-attachments/assets/b206215f-f40a-40e0-aa0e-a81daf43632f)
+_The CVE with the most public code (13 different authors) raises no alert, because nothing shows it is exploited and no client runs it. Popular on GitHub is not the same as urgent._
+
+**Red Team:** the highest-risk CVEs, the CVEs with the most public exploit code, new exploit repositories, new offensive tools.
  
 # What broke, and what it taught me
  
