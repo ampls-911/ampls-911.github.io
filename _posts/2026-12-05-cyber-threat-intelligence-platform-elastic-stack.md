@@ -3,8 +3,8 @@ title: "Cyber Threat Intelligence Platform on the Elastic Stack"
 date: 2026-12-05 14:00:00 +0100
 categories: [Projects, Threat Intelligence]
 tags: [threat-intelligence, elastic-stack, elasticsearch, logstash, kibana, cve, epss, cisa-kev, mitre-attack, docker]
-image:
-  path: COVER_IMAGE_URL
+# image:
+#   path: COVER_IMAGE_URL
  
 ---
  
@@ -18,8 +18,8 @@ The subject comes from EY's end-of-studies book (*Cyber Threat Intelligence Plat
  
 In numbers: about 500,000 records from 9 sources, 33,962 CVEs scored, of which 19 came out critical and 92 high, and 111 alerts on the first run. The part I find most interesting is not the volume but what happens when you put the sources side by side, which I get to in the correlation section.
  
-![The whole platform starting with one command](GIF_1_URL)
-_The six containers starting with a single `docker compose up`._
+<!-- ![The whole platform starting with one command](GIF_1_URL)
+_The six containers starting with a single `docker compose up`._ -->
  
 # The sources
  
@@ -42,8 +42,8 @@ None of them is enough alone. NVD knows everything about a CVE except whether an
  
 Everything runs in Docker Compose on one machine. Logstash has one pipeline per source family. Sources that are a single file (KEV, abuse.ch, news feeds) are polled by Logstash directly; sources that need paging and rate-limit handling (NVD, GitHub, EPSS, ATT&CK) go through small Python collectors that push into Logstash. Two one-shot containers install the Elasticsearch index templates and the Kibana dashboards at startup, so a fresh install gets the same platform with no manual setup.
  
-![Architecture of the platform](ARCHITECTURE_IMAGE_URL)
-_Collection, processing, storage and visualization, each in its own container._
+<!-- ![Architecture of the platform](ARCHITECTURE_IMAGE_URL)
+_Collection, processing, storage and visualization, each in its own container._ -->
  
 An hourly analyzer job reads everything that was collected and writes three derived indices: one risk document per CVE, the alerts, and a health status for every source.
  
@@ -64,8 +64,8 @@ Once that was done, one query on `vulnerability.id` followed a single Drupal vul
 | 26 Nov | NVD | Published, not analysed yet, no CVSS score |
 | 26 Nov | EPSS | 0.11, 96.6th percentile |
  
-![Following one CVE across every index](GIF_2_URL)
-_One search on `vulnerability.id` returns the CVE from every source that mentions it._
+<!-- ![Following one CVE across every index](GIF_2_URL)
+_One search on `vulnerability.id` returns the CVE from every source that mentions it._ -->
  
 Two things stand out. NVD, the "official" database, came last: CISA confirmed exploitation two days before NVD even published the record, and NVD still had no severity score. A platform built on NVD alone would have been two days late and unable to rank it. And EPSS gave 0.11, an 11% chance of exploitation, for a bug that was already being exploited. EPSS is a statistical model and reacts slowly to brand-new CVEs. A confirmed fact (KEV) has to override a prediction.
  
@@ -84,8 +84,8 @@ Each component is stored next to the total, so a high score can always be explai
  
 At the top of the list for the fictional e-commerce client: CVE-2018-7600, "Drupalgeddon 2", at 99.3. It is in KEV, its EPSS is 1.0, there is public code, and the client runs Drupal. That is exactly the kind of CVE that should be first in the queue, eight years after it was published.
  
-![Opening a CVE to see why it scored high](GIF_4_URL)
-_Each risk document keeps the share of every signal in the score._
+<!-- ![Opening a CVE to see why it scored high](GIF_4_URL)
+_Each risk document keeps the share of every signal in the score._ -->
  
 # Alerts
  
@@ -103,8 +103,8 @@ Six rules run on top of the score, plus a health check:
  
 Each alert gets an identifier built from its rule and its subject, and is written with Elasticsearch's `create` operation, which refuses an identifier that already exists. So an alert is raised exactly once, however many times the analyzer runs.
  
-![Adding a product to the watchlist and watching the alerts appear](GIF_5_URL)
-_Adding a product to a client's watchlist: the next analyzer run raises the matching alerts._
+<!-- ![Adding a product to the watchlist and watching the alerts appear](GIF_5_URL)
+_Adding a product to a client's watchlist: the next analyzer run raises the matching alerts._ -->
  
 # Leak monitoring without storing personal data
  
@@ -114,8 +114,8 @@ Real or synthetic, every message goes through the same pipeline: it extracts the
  
 # The dashboards
  
-![Blue Team dashboard, filtered to one client](GIF_3_URL)
-_Clicking a client in "Alerts by client" filters the whole dashboard to that client._
+<!-- ![Blue Team dashboard, filtered to one client](GIF_3_URL)
+_Clicking a client in "Alerts by client" filters the whole dashboard to that client._ -->
  
 **Blue Team:** alert counts by rule and by client, the latest alerts, every client CVE ranked by risk, leak mentions, and the health of each source. **Red Team:** the highest-risk CVEs, the CVEs with the most public exploit code, new exploit repositories, new offensive tools.
  
