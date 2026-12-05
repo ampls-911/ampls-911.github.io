@@ -12,7 +12,7 @@ tags: [threat-intelligence, elastic-stack, elasticsearch, logstash, kibana, cve,
  
 # Summary
  
-I built a threat intelligence platform on the Elastic Stack (Elasticsearch, Logstash, Kibana). It collects public data about vulnerabilities, exploits and malicious infrastructure, links all of it around CVE identifiers, ranks every CVE by risk, and raises alerts for a watchlist of clients. The results end up in two Kibana dashboards: one for a Blue Team defending those clients, one for a Red Team looking at what attackers currently have in hand.
+I built a threat intelligence platform on the Elastic Stack (Elasticsearch, Logstash, Kibana). It collects public data about vulnerabilities, exploits and malicious infrastructure, links all of it around CVE identifiers, ranks every CVE by risk, aand raises alerts for a watchlist of clients. The results end up in two Kibana dashboards: one for a Blue Team defending those clients, one for a Red Team looking at what attackers currently have in hand.
  
 The subject comes from EY's end-of-studies book (*Cyber Threat Intelligence Platform*), which I scaled down to what one person can run on a laptop with free, public sources.
  
