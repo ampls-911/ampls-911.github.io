@@ -16,8 +16,7 @@ I built a threat intelligence platform on the Elastic Stack (Elasticsearch, Logs
  
 In numbers: about 500,000 records from 9 sources, 33,962 CVEs scored, of which 19 came out critical and 92 high, and 111 alerts on the first run. The part I find most interesting is not the volume but what happens when you put the sources side by side, which I get to in the correlation section.
 
- ![Starting the platform and running the analyzer](https://github.com/user-attachments/assets/c092fc2f-5028-4abb-b41e-c386ec7fb61d)
-_The whole platform starts with one command, then the hourly analyzer scores every CVE and raises alerts._
+
 
 # The sources
  
@@ -40,8 +39,8 @@ None of them is enough alone. NVD knows everything about a CVE except whether an
  
 Everything runs in Docker Compose on one machine. Logstash has one pipeline per source family. Sources that are a single file (KEV, abuse.ch, news feeds) are polled by Logstash directly; sources that need paging and rate-limit handling (NVD, GitHub, EPSS, ATT&CK) go through small Python collectors that push into Logstash. Two one-shot containers install the Elasticsearch index templates and the Kibana dashboards at startup, so a fresh install gets the same platform with no manual setup.
  
-<!-- ![Architecture of the platform](ARCHITECTURE_IMAGE_URL)
-_Collection, processing, storage and visualization, each in its own container._ -->
+ ![Starting the platform and running the analyzer](https://github.com/user-attachments/assets/c092fc2f-5028-4abb-b41e-c386ec7fb61d)
+_The whole platform starts with one command, then the hourly analyzer scores every CVE and raises alerts._
  
 An hourly analyzer job reads everything that was collected and writes three derived indices: one risk document per CVE, the alerts, and a health status for every source.
  
@@ -112,8 +111,8 @@ Each message goes through the same steps: extract the domains, count the credent
  
 # The dashboards
  
-<!-- ![Blue Team dashboard, filtered to one client](GIF_3_URL)
-_Clicking a client in "Alerts by client" filters the whole dashboard to that client._ -->
+![Blue Team dashboard, filtered to one client](https://github.com/user-attachments/assets/178993d8-994d-4c94-8aa6-a1f466893fd0)
+_Clicking a client filters the whole dashboard to that client; opening a CVE shows how its risk score is built._
  
 **Blue Team:** alert counts by rule and by client, the latest alerts, every client CVE ranked by risk, leak mentions, and the health of each source. **Red Team:** the highest-risk CVEs, the CVEs with the most public exploit code, new exploit repositories, new offensive tools.
  
