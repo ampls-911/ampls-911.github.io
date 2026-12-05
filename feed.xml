@@ -4,7 +4,7 @@
   <id>https://ampls-911.github.io/</id>
   <title>ampls</title>
   <subtitle>A personal site dedicated to cybersecurity writeups, tutorials, and reports by Garaali Mohamed Amine.</subtitle>
-  <updated>2026-12-05T07:57:49+01:00</updated>
+  <updated>2026-12-05T08:07:20+01:00</updated>
   <author>
     <name>Garaali Mohamed Amine</name>
     <uri>https://ampls-911.github.io/</uri>
@@ -40,7 +40,7 @@
     
   
 
-  <summary>Academic note. This was the mini-project for my Big Data Frameworks course. No stolen credentials were ever collected or stored: leak monitoring is demonstrated with a synthetic dataset on reserved .example domains, and exploit repositories are recorded as metadata only, never cloned or run. The clients in the watchlist are fictional.   Summary  I built a threat intelligence platform on the Ela...</summary>
+  <summary>Academic note. This was the mini-project for my Big Data Frameworks course, built as a prototype of the Cyber Threat Intelligence Platform subject proposed in EY’s end-of-studies book. It runs on free public sources on a single machine, and the clients in the watchlist are fictional.   Summary  I built a threat intelligence platform on the Elastic Stack (Elasticsearch, Logstash, Kibana). It col...</summary>
 
   </entry>
 

@@ -32,8 +32,8 @@
 <meta name="generator" content="Jekyll v4.4.1" />
 <meta property="og:title" content="Cyber Threat Intelligence Platform on the Elastic Stack" />
 <meta property="og:locale" content="en" />
-<meta name="description" content="Academic note. This was the mini-project for my Big Data Frameworks course. No stolen credentials were ever collected or stored: leak monitoring is demonstrated with a synthetic dataset on reserved .example domains, and exploit repositories are recorded as metadata only, never cloned or run. The clients in the watchlist are fictional. Summary I built a threat intelligence platform on the Elastic Stack (Elasticsearch, Logstash, Kibana). It collects public data about vulnerabilities, exploits and malicious infrastructure, links all of it around CVE identifiers, ranks every CVE by risk, aand raises alerts for a watchlist of clients. The results end up in…" />
-<meta name="twitter:description" property="og:description" content="Academic note. This was the mini-project for my Big Data Frameworks course. No stolen credentials were ever collected or stored: leak monitoring is demonstrated with a synthetic dataset on reserved .example domains, and exploit repositories are recorded as metadata only, never cloned or run. The clients in the watchlist are fictional. Summary I built a threat intelligence platform on the Elastic Stack (Elasticsearch, Logstash, Kibana). It collects public data about vulnerabilities, exploits and malicious infrastructure, links all of it around CVE identifiers, ranks every CVE by risk, aand raises alerts for a watchlist of clients. The results end up in…" />
+<meta name="description" content="Academic note. This was the mini-project for my Big Data Frameworks course, built as a prototype of the Cyber Threat Intelligence Platform subject proposed in EY’s end-of-studies book. It runs on free public sources on a single machine, and the clients in the watchlist are fictional. Summary I built a threat intelligence platform on the Elastic Stack (Elasticsearch, Logstash, Kibana). It collects public data about vulnerabilities, exploits and malicious infrastructure, links all of it around CVE identifiers, ranks every CVE by risk, and raises alerts for a watchlist of clients. The results end up in two Kibana dashboards: one for…" />
+<meta name="twitter:description" property="og:description" content="Academic note. This was the mini-project for my Big Data Frameworks course, built as a prototype of the Cyber Threat Intelligence Platform subject proposed in EY’s end-of-studies book. It runs on free public sources on a single machine, and the clients in the watchlist are fictional. Summary I built a threat intelligence platform on the Elastic Stack (Elasticsearch, Logstash, Kibana). It collects public data about vulnerabilities, exploits and malicious infrastructure, links all of it around CVE identifiers, ranks every CVE by risk, and raises alerts for a watchlist of clients. The results end up in two Kibana dashboards: one for…" />
 <link rel="canonical" href="https://ampls-911.github.io/posts/cyber-threat-intelligence-platform-elastic-stack/" />
 <meta property="og:url" content="https://ampls-911.github.io/posts/cyber-threat-intelligence-platform-elastic-stack/" />
 <meta property="og:site_name" content="ampls" />
@@ -45,7 +45,7 @@
 <meta name="twitter:image" content="https://github.com/user-attachments/assets/ea8bc7ae-4713-46fc-8e4f-2e41ea22adbe" />
 <meta name="twitter:title" content="Cyber Threat Intelligence Platform on the Elastic Stack" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BlogPosting","dateModified":"2026-12-05T05:00:00+01:00","datePublished":"2026-12-05T05:00:00+01:00","description":"Academic note. This was the mini-project for my Big Data Frameworks course. No stolen credentials were ever collected or stored: leak monitoring is demonstrated with a synthetic dataset on reserved .example domains, and exploit repositories are recorded as metadata only, never cloned or run. The clients in the watchlist are fictional. Summary I built a threat intelligence platform on the Elastic Stack (Elasticsearch, Logstash, Kibana). It collects public data about vulnerabilities, exploits and malicious infrastructure, links all of it around CVE identifiers, ranks every CVE by risk, aand raises alerts for a watchlist of clients. The results end up in…","headline":"Cyber Threat Intelligence Platform on the Elastic Stack","image":"https://github.com/user-attachments/assets/ea8bc7ae-4713-46fc-8e4f-2e41ea22adbe","mainEntityOfPage":{"@type":"WebPage","@id":"https://ampls-911.github.io/posts/cyber-threat-intelligence-platform-elastic-stack/"},"url":"https://ampls-911.github.io/posts/cyber-threat-intelligence-platform-elastic-stack/"}</script>
+{"@context":"https://schema.org","@type":"BlogPosting","dateModified":"2026-12-05T05:00:00+01:00","datePublished":"2026-12-05T05:00:00+01:00","description":"Academic note. This was the mini-project for my Big Data Frameworks course, built as a prototype of the Cyber Threat Intelligence Platform subject proposed in EY’s end-of-studies book. It runs on free public sources on a single machine, and the clients in the watchlist are fictional. Summary I built a threat intelligence platform on the Elastic Stack (Elasticsearch, Logstash, Kibana). It collects public data about vulnerabilities, exploits and malicious infrastructure, links all of it around CVE identifiers, ranks every CVE by risk, and raises alerts for a watchlist of clients. The results end up in two Kibana dashboards: one for…","headline":"Cyber Threat Intelligence Platform on the Elastic Stack","image":"https://github.com/user-attachments/assets/ea8bc7ae-4713-46fc-8e4f-2e41ea22adbe","mainEntityOfPage":{"@type":"WebPage","@id":"https://ampls-911.github.io/posts/cyber-threat-intelligence-platform-elastic-stack/"},"url":"https://ampls-911.github.io/posts/cyber-threat-intelligence-platform-elastic-stack/"}</script>
 <!-- End Jekyll SEO tag -->
 
 
@@ -704,7 +704,7 @@
   class="readtime"
   data-bs-toggle="tooltip"
   data-bs-placement="bottom"
-  title="1668 words"
+  title="1674 words"
 >
   <em>9 min</em> read</span>
 
@@ -717,14 +717,12 @@
 
   <div class="content">
     <blockquote>
-  <p><strong>Academic note.</strong> This was the mini-project for my Big Data Frameworks course. No stolen credentials were ever collected or stored: leak monitoring is demonstrated with a synthetic dataset on reserved <code class="language-plaintext highlighter-rouge">.example</code> domains, and exploit repositories are recorded as metadata only, never cloned or run. The clients in the watchlist are fictional.</p>
+  <p><strong>Academic note.</strong> This was the mini-project for my Big Data Frameworks course, built as a prototype of the <em>Cyber Threat Intelligence Platform</em> subject proposed in EY’s end-of-studies book. It runs on free public sources on a single machine, and the clients in the watchlist are fictional.</p>
 </blockquote>
 
 <h1 id="summary">Summary</h1>
 
-<p>I built a threat intelligence platform on the Elastic Stack (Elasticsearch, Logstash, Kibana). It collects public data about vulnerabilities, exploits and malicious infrastructure, links all of it around CVE identifiers, ranks every CVE by risk, aand raises alerts for a watchlist of clients. The results end up in two Kibana dashboards: one for a Blue Team defending those clients, one for a Red Team looking at what attackers currently have in hand.</p>
-
-<p>The subject comes from EY’s end-of-studies book (<em>Cyber Threat Intelligence Platform</em>), which I scaled down to what one person can run on a laptop with free, public sources.</p>
+<p>I built a threat intelligence platform on the Elastic Stack (Elasticsearch, Logstash, Kibana). It collects public data about vulnerabilities, exploits and malicious infrastructure, links all of it around CVE identifiers, ranks every CVE by risk, and raises alerts for a watchlist of clients. The results end up in two Kibana dashboards: one for a Blue Team defending those clients, one for a Red Team looking at what attackers currently have in hand.</p>
 
 <p>In numbers: about 500,000 records from 9 sources, 33,962 CVEs scored, of which 19 came out critical and 92 high, and 111 alerts on the first run. The part I find most interesting is not the volume but what happens when you put the sources side by side, which I get to in the correlation section.</p>
 
@@ -870,7 +868,7 @@ _One search on `vulnerability.id` returns the CVE from every source that mention
   <li><strong>It is a ranking aid, not a probability.</strong> The EPSS authors themselves warn that severity and likelihood measure different things and should not be merged into one “true” risk number. The weights only order CVEs for an analyst.</li>
 </ul>
 
-<p>At the top of the list for the fictional e-commerce client: CVE-2018-7600, “Drupalgeddon 2”, at 99.3. It is in KEV, its EPSS is 1.0, there is public code, and the client runs Drupal. That is exactly the kind of CVE that should be first in the queue, eight years after it was published.</p>
+<p>At the top of the list for the e-commerce client: CVE-2018-7600, “Drupalgeddon 2”, at 99.3. It is in KEV, its EPSS is 1.0, there is public code, and the client runs Drupal. That is exactly the kind of CVE that should be first in the queue, eight years after it was published.</p>
 
 <!-- ![Opening a CVE to see why it scored high](GIF_4_URL)
 _Each risk document keeps the share of every signal in the score._ -->
@@ -931,11 +929,11 @@ _Each risk document keeps the share of every signal in the score._ -->
 <!-- ![Adding a product to the watchlist and watching the alerts appear](GIF_5_URL)
 _Adding a product to a client's watchlist: the next analyzer run raises the matching alerts._ -->
 
-<h1 id="leak-monitoring-without-storing-personal-data">Leak monitoring without storing personal data</h1>
+<h1 id="leak-monitoring">Leak monitoring</h1>
 
-<p>Infostealer logs contain real people’s credentials, and Tunisian law (Organic Law 2004-63) does not allow a student project to collect them. So leak monitoring is demonstrated with a generator that produces fictional messages in the style of leak channels, on reserved domains with random passwords. The Telegram collector exists too, limited to public channels and message text.</p>
+<p>The leak pipeline reads public Telegram channels, and for the demo a generator produces messages in the style of leak channels, on reserved <code class="language-plaintext highlighter-rouge">.example</code> domains.</p>
 
-<p>Real or synthetic, every message goes through the same pipeline: it extracts the domains, counts the credential lines and detects leak keywords, then redacts logins, passwords and e-mail user names before anything is stored. <code class="language-plaintext highlighter-rouge">user@client-a.example:password</code> is stored as <code class="language-plaintext highlighter-rouge">&lt;user&gt;@client-a.example:&lt;password&gt;</code>. Only the redacted text exists in Elasticsearch.</p>
+<p>Each message goes through the same steps: extract the domains, count the credential lines, detect leak keywords, then redact logins, passwords and e-mail user names before storage. <code class="language-plaintext highlighter-rouge">user@client-a.example:password</code> is stored as <code class="language-plaintext highlighter-rouge">&lt;user&gt;@client-a.example:&lt;password&gt;</code>. The domains are what alert AL-5 matches against the client watchlist.</p>
 
 <h1 id="the-dashboards">The dashboards</h1>
 
@@ -970,11 +968,14 @@ _Clicking a client in "Alerts by client" filters the whole dashboard to that cli
   <li>Use the vendor’s CVSS score when NVD has none.</li>
   <li>Group AL-3 alerts by repository owner, so one mass-publisher does not flood the queue.</li>
   <li>Deploy on a secured multi-node cluster.</li>
+  <li>Integrate AI where rules fall short: a language model to extract CVEs, malware names and ATT&amp;CK techniques from news and Telegram text, flag fake proof-of-concept repositories, and write a short summary for each alert.</li>
+  <li>Build better dashboards: a one-page view per client, a timeline that follows a CVE from disclosure to exploitation, a map of malicious infrastructure, and drill-downs from any alert to its evidence.</li>
 </ul>
 
 <h1 id="references">References</h1>
 
 <ul>
+  <li>EY Tunisia, <em>Stages &amp; PFE Book 2026-2027</em>, subject #Cyber 01: Cyber Threat Intelligence Platform</li>
   <li><a href="https://www.elastic.co/guide/en/ecs/current/index.html">Elastic Common Schema</a></li>
   <li><a href="https://nvd.nist.gov/developers/start-here">NVD API</a></li>
   <li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA Known Exploited Vulnerabilities</a></li>
