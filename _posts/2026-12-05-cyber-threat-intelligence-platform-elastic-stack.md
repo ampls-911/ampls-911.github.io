@@ -3,8 +3,8 @@ title: "Cyber Threat Intelligence Platform on the Elastic Stack"
 date: 2026-12-05 05:00:00 +0100
 categories: [Projects, Threat Intelligence]
 tags: [threat-intelligence, elastic-stack, elasticsearch, logstash, kibana, cve, epss, cisa-kev, mitre-attack, docker]
-# image:
-#   path: COVER_IMAGE_URL
+image:
+   path: https://github.com/user-attachments/assets/ea8bc7ae-4713-46fc-8e4f-2e41ea22adbe
  
 ---
  
