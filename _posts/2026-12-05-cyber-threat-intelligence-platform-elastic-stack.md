@@ -8,13 +8,11 @@ image:
  
 ---
  
-> **Academic note.** This was the mini-project for my Big Data Frameworks course. No stolen credentials were ever collected or stored: leak monitoring is demonstrated with a synthetic dataset on reserved `.example` domains, and exploit repositories are recorded as metadata only, never cloned or run. The clients in the watchlist are fictional.
+> **Academic note.** This was the mini-project for my Big Data Frameworks course, built as a prototype of the *Cyber Threat Intelligence Platform* subject proposed in EY's end-of-studies book. It runs on free public sources on a single machine, and the clients in the watchlist are fictional.
  
 # Summary
  
-I built a threat intelligence platform on the Elastic Stack (Elasticsearch, Logstash, Kibana). It collects public data about vulnerabilities, exploits and malicious infrastructure, links all of it around CVE identifiers, ranks every CVE by risk, aand raises alerts for a watchlist of clients. The results end up in two Kibana dashboards: one for a Blue Team defending those clients, one for a Red Team looking at what attackers currently have in hand.
- 
-The subject comes from EY's end-of-studies book (*Cyber Threat Intelligence Platform*), which I scaled down to what one person can run on a laptop with free, public sources.
+I built a threat intelligence platform on the Elastic Stack (Elasticsearch, Logstash, Kibana). It collects public data about vulnerabilities, exploits and malicious infrastructure, links all of it around CVE identifiers, ranks every CVE by risk, and raises alerts for a watchlist of clients. The results end up in two Kibana dashboards: one for a Blue Team defending those clients, one for a Red Team looking at what attackers currently have in hand.
  
 In numbers: about 500,000 records from 9 sources, 33,962 CVEs scored, of which 19 came out critical and 92 high, and 111 alerts on the first run. The part I find most interesting is not the volume but what happens when you put the sources side by side, which I get to in the correlation section.
  
@@ -82,7 +80,7 @@ Each component is stored next to the total, so a high score can always be explai
 - **Public exploits count owners, not repositories.** One GitHub account published repositories for many different CVEs with the same description pattern. Nine repositories can mean one author.
 - **It is a ranking aid, not a probability.** The EPSS authors themselves warn that severity and likelihood measure different things and should not be merged into one "true" risk number. The weights only order CVEs for an analyst.
  
-At the top of the list for the fictional e-commerce client: CVE-2018-7600, "Drupalgeddon 2", at 99.3. It is in KEV, its EPSS is 1.0, there is public code, and the client runs Drupal. That is exactly the kind of CVE that should be first in the queue, eight years after it was published.
+At the top of the list for the e-commerce client: CVE-2018-7600, "Drupalgeddon 2", at 99.3. It is in KEV, its EPSS is 1.0, there is public code, and the client runs Drupal. That is exactly the kind of CVE that should be first in the queue, eight years after it was published.
  
 <!-- ![Opening a CVE to see why it scored high](GIF_4_URL)
 _Each risk document keeps the share of every signal in the score._ -->
@@ -106,11 +104,11 @@ Each alert gets an identifier built from its rule and its subject, and is writte
 <!-- ![Adding a product to the watchlist and watching the alerts appear](GIF_5_URL)
 _Adding a product to a client's watchlist: the next analyzer run raises the matching alerts._ -->
  
-# Leak monitoring without storing personal data
+# Leak monitoring
  
-Infostealer logs contain real people's credentials, and Tunisian law (Organic Law 2004-63) does not allow a student project to collect them. So leak monitoring is demonstrated with a generator that produces fictional messages in the style of leak channels, on reserved domains with random passwords. The Telegram collector exists too, limited to public channels and message text.
+The leak pipeline reads public Telegram channels, and for the demo a generator produces messages in the style of leak channels, on reserved `.example` domains.
  
-Real or synthetic, every message goes through the same pipeline: it extracts the domains, counts the credential lines and detects leak keywords, then redacts logins, passwords and e-mail user names before anything is stored. `user@client-a.example:password` is stored as `<user>@client-a.example:<password>`. Only the redacted text exists in Elasticsearch.
+Each message goes through the same steps: extract the domains, count the credential lines, detect leak keywords, then redact logins, passwords and e-mail user names before storage. `user@client-a.example:password` is stored as `<user>@client-a.example:<password>`. The domains are what alert AL-5 matches against the client watchlist.
  
 # The dashboards
  
@@ -140,9 +138,12 @@ The bugs taught me more about big data than the parts that worked.
 - Use the vendor's CVSS score when NVD has none.
 - Group AL-3 alerts by repository owner, so one mass-publisher does not flood the queue.
 - Deploy on a secured multi-node cluster.
+- Integrate AI where rules fall short: a language model to extract CVEs, malware names and ATT&CK techniques from news and Telegram text, flag fake proof-of-concept repositories, and write a short summary for each alert.
+- Build better dashboards: a one-page view per client, a timeline that follows a CVE from disclosure to exploitation, a map of malicious infrastructure, and drill-downs from any alert to its evidence.
  
 # References
  
+- EY Tunisia, *Stages & PFE Book 2026-2027*, subject #Cyber 01: Cyber Threat Intelligence Platform
 - [Elastic Common Schema](https://www.elastic.co/guide/en/ecs/current/index.html)
 - [NVD API](https://nvd.nist.gov/developers/start-here)
 - [CISA Known Exploited Vulnerabilities](https://www.cisa.gov/known-exploited-vulnerabilities-catalog)
