@@ -15,10 +15,10 @@ image:
 I built a threat intelligence platform on the Elastic Stack (Elasticsearch, Logstash, Kibana). It collects public data about vulnerabilities, exploits and malicious infrastructure, links all of it around CVE identifiers, ranks every CVE by risk, and raises alerts for a watchlist of clients. The results end up in two Kibana dashboards: one for a Blue Team defending those clients, one for a Red Team looking at what attackers currently have in hand.
  
 In numbers: about 500,000 records from 9 sources, 33,962 CVEs scored, of which 19 came out critical and 92 high, and 111 alerts on the first run. The part I find most interesting is not the volume but what happens when you put the sources side by side, which I get to in the correlation section.
- 
-<!-- ![The whole platform starting with one command](https://github.com/user-attachments/assets/c092fc2f-5028-4abb-b41e-c386ec7fb61d)
-_The six containers starting with a single `docker compose up`._ -->
- 
+
+ ![Starting the platform and running the analyzer](https://github.com/user-attachments/assets/c092fc2f-5028-4abb-b41e-c386ec7fb61d)
+_The whole platform starts with one command, then the hourly analyzer scores every CVE and raises alerts._
+
 # The sources
  
 Each source answers a different question about a vulnerability:
