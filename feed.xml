@@ -4,7 +4,7 @@
   <id>https://ampls-911.github.io/</id>
   <title>ampls</title>
   <subtitle>A personal site dedicated to cybersecurity writeups, tutorials, and reports by Garaali Mohamed Amine.</subtitle>
-  <updated>2026-10-23T15:58:03+01:00</updated>
+  <updated>2026-12-05T06:28:30+01:00</updated>
   <author>
     <name>Garaali Mohamed Amine</name>
     <uri>https://ampls-911.github.io/</uri>
@@ -17,6 +17,32 @@
   <icon>/assets/img/favicons/favicon.ico</icon>
   <logo>/assets/img/favicons/favicon-96x96.png</logo>
 
+
+  
+  <entry>
+    <title>Cyber Threat Intelligence Platform on the Elastic Stack</title>
+    <link href="https://ampls-911.github.io/posts/cyber-threat-intelligence-platform-elastic-stack/" rel="alternate" type="text/html" title="Cyber Threat Intelligence Platform on the Elastic Stack" />
+    <published>2026-12-05T05:00:00+01:00</published>
+  
+    <updated>2026-12-05T05:00:00+01:00</updated>
+  
+    <id>https://ampls-911.github.io/posts/cyber-threat-intelligence-platform-elastic-stack/</id>
+    <content type="text/html" src="https://ampls-911.github.io/posts/cyber-threat-intelligence-platform-elastic-stack/" />
+    <author>
+      <name>Garaali Mohamed Amine</name>
+    </author>
+
+  
+    
+    <category term="Projects" />
+    
+    <category term="Threat Intelligence" />
+    
+  
+
+  <summary>Academic note. This was the mini-project for my Big Data Frameworks course. No stolen credentials were ever collected or stored: leak monitoring is demonstrated with a synthetic dataset on reserved .example domains, and exploit repositories are recorded as metadata only, never cloned or run. The clients in the watchlist are fictional.   Summary  I built a threat intelligence platform on the Ela...</summary>
+
+  </entry>
 
   
   <entry>
@@ -119,30 +145,6 @@
   
 
   <summary>Summary  This was my cybersecurity engineering project. I designed an enterprise network for a made-up data analytics company, TechPulse Analytics, and then built a working SIEM lab that monitors part of that network. The two pieces are meant to be one system: the SIEM lab is the SOC segment (VLAN 10) of the network I designed.  The network side is a Cisco Packet Tracer topology with nine VLANs...</summary>
-
-  </entry>
-
-  
-  <entry>
-    <title>TryHackMe | Expose</title>
-    <link href="https://ampls-911.github.io/posts/Expose/" rel="alternate" type="text/html" title="TryHackMe | Expose" />
-    <published>2025-08-22T03:00:00+01:00</published>
-  
-    <updated>2025-08-22T03:00:00+01:00</updated>
-  
-    <id>https://ampls-911.github.io/posts/Expose/</id>
-    <content type="text/html" src="https://ampls-911.github.io/posts/Expose/" />
-    <author>
-      <name>Garaali Mohamed Amine</name>
-    </author>
-
-  
-    
-    <category term="TryHackMe" />
-    
-  
-
-  <summary>Summary  In this room, we exploit a vulnerable parameter using sqlmap to dump the database, exposing critical endpoints that lead us to an LFI vulnerability. By bypassing file type restrictions, we are able to achieve remote code execution and gain a foothold on the system with a low-privileged account. From there, we discover insecure credentials that allow us to escalate to a user account. Fi...</summary>
 
   </entry>
 
